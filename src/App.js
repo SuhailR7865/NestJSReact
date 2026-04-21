@@ -102,7 +102,7 @@ function Login() {
 
   const handleLogin = async () => {
     try {
-      const res = await fetch("http://ec2-13-247-230-108.af-south-1.compute.amazonaws.com:3000/auth/sign-in", {
+      const res = await fetch("https://specifically-record-bears-modeling.trycloudflare.com/auth/sign-in", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -136,7 +136,7 @@ function Login() {
         <GoogleOAuthProvider clientId="60441282247-ig0fpe5mijrbejgsvo9jsn0a17vj306o.apps.googleusercontent.com">
           <GoogleLogin
             onSuccess={(response) => {
-              fetch("http://ec2-13-247-230-108.af-south-1.compute.amazonaws.com:3000/auth/google-authentication", {
+              fetch("https://specifically-record-bears-modeling.trycloudflare.com/auth/google-authentication", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ token: response.credential }),
