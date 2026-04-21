@@ -29,7 +29,7 @@ const refreshAccessToken = async () => {
   if (!refreshToken) return null;
 
   try {
-    const res = await fetch("http://ec2-13-247-230-108.af-south-1.compute.amazonaws.com:3000/auth/refresh-tokens", {
+    const res = await fetch("https://specifically-record-bears-modeling.trycloudflare.com/auth/refresh-tokens", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
