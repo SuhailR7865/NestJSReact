@@ -29,7 +29,7 @@ const refreshAccessToken = async () => {
   if (!refreshToken) return null;
 
   try {
-    const res = await fetch("http://localhost:3000/auth/refresh-tokens", {
+    const res = await fetch("http://ec2-13-247-230-108.af-south-1.compute.amazonaws.com:3000/auth/refresh-tokens", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -102,7 +102,7 @@ function Login() {
 
   const handleLogin = async () => {
     try {
-      const res = await fetch("http://localhost:3000/auth/sign-in", {
+      const res = await fetch("http://ec2-13-247-230-108.af-south-1.compute.amazonaws.com:3000/auth/sign-in", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -136,7 +136,7 @@ function Login() {
         <GoogleOAuthProvider clientId="60441282247-ig0fpe5mijrbejgsvo9jsn0a17vj306o.apps.googleusercontent.com">
           <GoogleLogin
             onSuccess={(response) => {
-              fetch("http://localhost:3000/auth/google-authentication", {
+              fetch("http://ec2-13-247-230-108.af-south-1.compute.amazonaws.com:3000/auth/google-authentication", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ token: response.credential }),
@@ -213,7 +213,7 @@ function Dashboard() {
   };
 
   const createPost = async () => {
-    await authFetch("http://localhost:3000/posts", {
+    await authFetch("http://ec2-13-247-230-108.af-south-1.compute.amazonaws.com:3000/posts", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
